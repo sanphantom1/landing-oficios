@@ -64,6 +64,18 @@
  }
  }
 
+ // Pasar el origen declarado al hotlink de Hotmart (src), para que el panel
+ // de Hotmart separe ventas por pieza. Conserva ref/ap del afiliado; sin
+ // origen declarado (o en pruebas) deja el src=landing de siempre.
+ if (src && !isTest) {
+ var hl = document.querySelectorAll('a[href*="go.hotmart.com/"]');
+ for (var j = 0; j < hl.length; j++) {
+ var u = hl[j].getAttribute("href");
+ var re = /([?&])src=landing(&|$)/;
+ if (u && re.test(u)) hl[j].setAttribute("href", u.replace(re, "$1src=" + src + "$2"));
+ }
+ }
+
  document.addEventListener("click", function (e) {
  var a = e.target && e.target.closest ? e.target.closest("a") : null;
  if (!a || !a.href) return;
